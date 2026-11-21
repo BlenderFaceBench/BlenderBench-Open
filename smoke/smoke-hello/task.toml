@@ -1,0 +1,34 @@
+schema_version = "1.4"
+artifacts = ["/app/hello.txt"]
+
+[task]
+name = "blenderfacebench/smoke-hello"
+description = "Infrastructure smoke test: write a file, grade it in a separate offline verifier."
+
+[metadata]
+category = "smoke"
+tags = ["smoke", "text"]
+
+[environment]
+docker_image = "localhost/blenderfacebench/agents:1.2"
+workdir = "/app"
+cpus = 2
+memory_mb = 4096
+# Baseline for agent setup. The agent phase below is locked down.
+network_mode = "public"
+
+[agent]
+timeout_sec = 600.0
+# The job config adds the model endpoint through agents[].extra_allowed_hosts,
+# which turns this into an allowlist holding only that endpoint.
+network_mode = "no-network"
+
+[verifier]
+timeout_sec = 120.0
+
+# No docker_image here: the verifier reuses [environment] and Harbor uploads tests/.
+[verifier.environment]
+workdir = "/app"
+cpus = 1
+memory_mb = 1024
+network_mode = "no-network"

@@ -1,0 +1,43 @@
+# Base image for BlenderFaceBench tasks.
+# Agents need bash and tmux (terminus-2), curl/git/xz for Harbor's setup helpers, and
+# python3 for task tooling. Installed agents are baked in at pinned versions so the
+# trial's setup phase does not download anything; see blenderfacebench/agents.py.
+# Blender layers on top of this image.
+FROM docker.io/library/ubuntu:24.04@sha256:534baea6a22c03a63003dbc8dbe78fe34bc0d7e595d9a9dc9834884ff530eb55
+
+ARG http_proxy
+ARG https_proxy
+ARG no_proxy
+
+ENV DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8 LC_ALL=C.UTF-8
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+        bash ca-certificates curl file git less procps python3 python3-venv \
+        ripgrep tmux unzip xz-utils \
+        libatomic1 libx11-6 \
+ && rm -rf /var/lib/apt/lists/*
+
+# Node 22 matches Harbor's DEFAULT_NODE_MAJOR for npm-based agents.
+ARG NODE_VERSION=v22.23.3
+ARG NODE_SHA256=df450af89261115ef9f9e3830c3eeb2cc9213b63c720b1af623cb5dcbe2e02de
+RUN curl -fsSL -o /tmp/node.tar.xz "https://nodejs.org/dist/${NODE_VERSION}/node-${NODE_VERSION}-linux-x64.tar.xz" \
+ && echo "${NODE_SHA256}  /tmp/node.tar.xz" | sha256sum -c - \
+ && tar -xJf /tmp/node.tar.xz -C /usr/local --strip-components=1 --no-same-owner \
+ && rm /tmp/node.tar.xz \
+ && node --version && npm --version
+
+ARG OPENCODE_VERSION=1.18.35
+RUN npm install -g --no-fund --no-audit "opencode-ai@${OPENCODE_VERSION}" \
+ && npm cache clean --force \
+ && opencode --version
+
+ARG CODEX_VERSION=0.162.1
+RUN npm install -g --no-fund --no-audit "@openai/codex@${CODEX_VERSION}" \
+ && npm cache clean --force \
+ && codex --version
+
+# Hermes Agent is added on top of this image by scripts/build-images.sh (podman run + commit):
+# its installer fails inside `podman build` but succeeds in a container.
+
+WORKDIR /app

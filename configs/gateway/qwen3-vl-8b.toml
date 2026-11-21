@@ -1,0 +1,39 @@
+# Gateway for Qwen/Qwen3-VL-8B-Instruct served by `MODEL=qwen3-vl-8b bash scripts/serve_vllm.sh start`.
+#   bash scripts/gateway.sh start configs/gateway/qwen3-vl-8b.toml
+# Relative paths are resolved from the repository root.
+
+listen = "0.0.0.0:4000"
+log_dir = "jobs/gateway"
+secret_file = ".secrets/gateway_secret"
+
+# Wall-clock budget only (the task's 60 minutes); every trial's prompt and completion
+# tokens are still recorded in jobs/gateway/<profile>/<trial>/usage.json.
+# Sampling: the model card's recommendation for the instruct model; agents cannot override it.
+[profiles.qwen3-vl-8b]
+served_model = "Qwen/Qwen3-VL-8B-Instruct"
+aliases = ["Qwen3-VL-8B-Instruct"]          # Codex sends only the last path segment
+upstreams = ["http://127.0.0.1:8000/v1"]
+upstream_key_file = ".secrets/vllm_api_key"
+temperature = 0.7
+top_p = 0.8
+top_k = 20
+max_output_tokens = 32768
+limit_field = "max_tokens"
+max_images = 6                              # the first image (the reference) and the 5 most recent
+keep_first_images = 1
+
+# The same with a small token budget, to check how an agent ends when the budget runs out.
+[profiles.qwen3-vl-8b-tiny]
+served_model = "Qwen/Qwen3-VL-8B-Instruct"
+aliases = ["Qwen3-VL-8B-Instruct"]
+upstreams = ["http://127.0.0.1:8000/v1"]
+upstream_key_file = ".secrets/vllm_api_key"
+temperature = 0.7
+top_p = 0.8
+top_k = 20
+max_output_tokens = 4096
+max_images = 6
+keep_first_images = 1
+
+[profiles.qwen3-vl-8b-tiny.budget]
+max_total_tokens = 60000

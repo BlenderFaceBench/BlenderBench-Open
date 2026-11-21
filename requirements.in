@@ -1,0 +1,7 @@
+# Pinned toolchain; requirements.lock is generated from this file with:
+#   uv pip compile requirements.in --python-version 3.12 --python-platform x86_64-unknown-linux-gnu --generate-hashes -o requirements.lock
+harbor==0.24.0
+pytest==8.4.2
+numpy>=1.24
+# fast nearest neighbours for host-side scoring (scripts/face_metrics.py, `blenderfacebench score`)
+scipy>=1.10

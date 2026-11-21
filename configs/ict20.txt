@@ -1,0 +1,4 @@
+# The 20 ICT samples shared by the harness and the difficulty (default split) comparisons:
+# sorted(random.Random(20261023).sample(range(100), 20))
+ict_002 ict_005 ict_009 ict_025 ict_026 ict_030 ict_032 ict_033 ict_037 ict_039
+ict_044 ict_045 ict_046 ict_051 ict_052 ict_068 ict_072 ict_073 ict_075 ict_099

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blenderfacebench"
+version = "1.2.0"
+description = "BlenderFaceBench: interactive 3D head reconstruction in Blender for multimodal coding agents"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+hub = ["huggingface_hub>=0.30"]
+fast = ["scipy>=1.10"]
+gateway = ["aiohttp>=3.9"]
+test = ["pytest>=7"]
+
+[project.scripts]
+blenderfacebench = "blenderfacebench.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["blenderfacebench*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,23 @@
+# Gateway for zai-org/GLM-5.3-Flash as run in the paper (`MODEL=glm53-flash bash scripts/serve_vllm.sh start`).
+
+listen = "0.0.0.0:4000"
+log_dir = "jobs/gateway"
+secret_file = ".secrets/gateway_secret"
+
+[profiles.glm53-flash]
+served_model = "zai-org/GLM-5.3-Flash"
+aliases = ["GLM-5.3-Flash"]
+upstreams = ["http://127.0.0.1:8000/v1"]
+upstream_key_file = ".secrets/vllm_api_key"
+temperature = 0.2
+max_output_tokens = 32768
+limit_field = "max_tokens"
+max_images = 6
+keep_first_images = 1
+
+[profiles.glm53-flash.chat_extra]
+chat_template_kwargs = { reasoning_effort = "high" }
+
+[profiles.glm53-flash.responses_extra]
+chat_template_kwargs = { reasoning_effort = "high" }
+reasoning = { effort = "high" }

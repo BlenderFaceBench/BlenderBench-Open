@@ -1,0 +1,30 @@
+# Agent image: base + agents (Hermes) + Blender 5.2.1 (Cycles on CPU) + bench-preview / bench-check.
+# Build contexts (see scripts/build-images.sh):
+#   default  images/blender              tools/ (bench_preview.py, jobs.py)
+#   runtime  a directory holding blender-5.2.1-linux-x64/ (downloaded and checksummed)
+#   pkg      blenderfacebench/           blender/worker.py and surface.py
+ARG BASE_IMAGE=localhost/blenderfacebench/agents:1.2
+FROM ${BASE_IMAGE}
+
+ARG http_proxy
+ARG https_proxy
+ARG no_proxy
+
+# X11/GL client libraries the official Linux build links against, even in background mode.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+        libegl1 libgl1 libglx-mesa0 libice6 libsm6 libx11-6 libxau6 libxext6 libxfixes3 \
+        libxi6 libxkbcommon0 libxrender1 libxxf86vm1 \
+ && rm -rf /var/lib/apt/lists/*
+
+COPY --from=runtime blender-5.2.1-linux-x64 /opt/blender/blender-5.2.1-linux-x64
+COPY --from=pkg blender/worker.py surface.py /opt/bfb/
+COPY tools/ /opt/bfb/
+RUN chmod 0755 /opt/bfb/bench_preview.py \
+ && ln -s /opt/blender/blender-5.2.1-linux-x64/blender /usr/local/bin/blender \
+ && ln -s /opt/bfb/bench_preview.py /usr/local/bin/bench-preview \
+ && ln -s /opt/bfb/bench_preview.py /usr/local/bin/bench-check \
+ && blender --background --factory-startup --python-expr "import bpy, numpy; print('bpy', bpy.app.version_string, 'numpy', numpy.__version__)" 2>&1 | grep '^bpy' \
+ && mkdir -p /app/submission /app/previews
+
+WORKDIR /app

@@ -1,0 +1,34 @@
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+.secrets/
+
+# Toolchain (scripts/setup.sh) and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Dataset fetched from the Hugging Face Hub (python -m blenderfacebench fetch)
+data/
+# Generated Harbor tasks embed private ground truth: keep them local
+datasets/
+# Easy-split starting meshes (scripts/build_mean_face.py) and third-party checkouts
+init-mean-face/
+third_party/
+
+# Run outputs: Harbor jobs, gateway logs, vLLM logs, score tables
+jobs/
+results/
+*.log
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp

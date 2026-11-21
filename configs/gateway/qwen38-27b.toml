@@ -1,0 +1,22 @@
+# Gateway for Qwen/Qwen3.8-27B as run in the paper (`MODEL=qwen38-27b bash scripts/serve_vllm.sh start`).
+# Thinking on with reasoning_effort xhigh; sampling as recommended for thinking mode.
+
+listen = "0.0.0.0:4000"
+log_dir = "jobs/gateway"
+secret_file = ".secrets/gateway_secret"
+
+[profiles.qwen38-27b]
+served_model = "Qwen/Qwen3.8-27B"
+aliases = ["Qwen3.8-27B"]
+upstreams = ["http://127.0.0.1:8000/v1"]
+upstream_key_file = ".secrets/vllm_api_key"
+temperature = 1.0
+top_p = 0.95
+top_k = 20
+max_output_tokens = 32768
+limit_field = "max_tokens"
+max_images = 6
+keep_first_images = 1
+
+[profiles.qwen38-27b.chat_extra]
+chat_template_kwargs = { enable_thinking = true, reasoning_effort = "xhigh" }

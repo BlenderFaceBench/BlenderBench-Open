@@ -1,0 +1,30 @@
+schema_version = "1.4"
+artifacts = ["/app/answer.txt"]
+
+[task]
+name = "blenderfacebench/smoke-vision"
+description = "Infrastructure smoke test: the agent must look at an image file to answer."
+
+[metadata]
+category = "smoke"
+tags = ["smoke", "vision"]
+
+[environment]
+# Built from environment/Dockerfile on top of the local base image.
+workdir = "/app"
+cpus = 2
+memory_mb = 4096
+network_mode = "public"
+
+[agent]
+timeout_sec = 900.0
+network_mode = "no-network"
+
+[verifier]
+timeout_sec = 120.0
+
+[verifier.environment]
+workdir = "/app"
+cpus = 1
+memory_mb = 1024
+network_mode = "no-network"

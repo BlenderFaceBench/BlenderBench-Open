@@ -1,0 +1,21 @@
+# Verifier image: the agent image's Blender and worker, plus the scoring code.
+# Ground truth is not in this image; each task's tests/Dockerfile adds its own.
+# Build contexts (see scripts/build-images.sh):
+#   default  images/verifier             grade.py
+#   pkg      blenderfacebench/           the scoring package (no data)
+ARG BLENDER_IMAGE=localhost/blenderfacebench/blender:1.2
+FROM ${BLENDER_IMAGE}
+
+ARG http_proxy
+ARG https_proxy
+ARG no_proxy
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends python3-numpy python3-scipy \
+ && rm -rf /var/lib/apt/lists/*
+
+COPY --from=pkg . /opt/bfb/blenderfacebench/
+COPY grade.py /opt/bfb/grade.py
+RUN find /opt/bfb/blenderfacebench -name __pycache__ -prune -exec rm -rf {} + \
+ && chmod 0755 /opt/bfb/grade.py \
+ && cd /opt/bfb && python3 -c "import grade; print('grader ok')"

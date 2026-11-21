@@ -1,0 +1,24 @@
+# Gateway for deepseek-ai/DeepSeek-V4.1-Flash-1017 as run in the paper
+# (`MODEL=deepseek-v41-flash bash scripts/serve_vllm.sh start`).
+
+listen = "0.0.0.0:4000"
+log_dir = "jobs/gateway"
+secret_file = ".secrets/gateway_secret"
+
+[profiles.deepseek-v41-flash]
+served_model = "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+aliases = ["DeepSeek-V4.1-Flash-1017"]
+upstreams = ["http://127.0.0.1:8000/v1"]
+upstream_key_file = ".secrets/vllm_api_key"
+temperature = 0.2
+max_output_tokens = 32768
+limit_field = "max_tokens"
+max_images = 6
+keep_first_images = 1
+
+[profiles.deepseek-v41-flash.chat_extra]
+chat_template_kwargs = { reasoning_effort = "high" }
+
+[profiles.deepseek-v41-flash.responses_extra]
+chat_template_kwargs = { reasoning_effort = "high" }
+reasoning = { effort = "high" }
