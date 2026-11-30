@@ -2,8 +2,9 @@
 
 **Interactive 3D head reconstruction in Blender for multimodal coding agents**
 
+[![Homepage](https://img.shields.io/badge/Homepage-BlenderFaceBench-green)](https://blenderfacebench.github.io/)
+[![arXiv](https://img.shields.io/badge/arXiv-2611.36353-b31b1b.svg)](https://arxiv.org/pdf/2611.36353)
 [![Dataset](https://img.shields.io/badge/🤗%20Dataset-BlenderFaceBench-yellow)](https://huggingface.co/datasets/VectorZhao/BlenderFaceBench)
-[![Paper](https://img.shields.io/badge/Paper-coming%20soon-lightgrey)](#citation)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
 **English** | [中文](README_CN.md)
@@ -12,6 +13,7 @@ An agent sees one frontal render of a human head and writes a self-contained Ble
 
 ## News
 
+- **2026-11** Paper released on [arXiv](https://arxiv.org/pdf/2611.36353) and [project homepage](https://blenderfacebench.github.io/) launched.
 - **2026-11** Code release: task builder, container images, verifier, LLM gateway, the four agent harnesses of the paper and the scripts that run every experiment against a self-hosted model.
 
 ## Overview
@@ -267,11 +269,14 @@ The dataset ([`VectorZhao/BlenderFaceBench`](https://huggingface.co/datasets/Vec
 ## Citation
 
 ```bibtex
-@misc{blenderfacebench2026,
-  title  = {BlenderFaceBench: Benchmarking Multimodal Coding Agents on Interactive 3D Head Reconstruction},
-  author = {BlenderFaceBench Authors},
-  year   = {2026},
-  note   = {Paper coming soon}
+@misc{zhao2026blenderfacebenchevaluatingmultimodalcoding,
+  title         = {BlenderFaceBench: Evaluating Multimodal Coding Agents on Interactive Fine-Grained 3D Head Reconstruction},
+  author        = {Haochen Zhao and Yuanmeng Zhang and Dawei Zhu and Yifan Li and Zimo Meng and Zheng Li and Ruitao Liu and Bowen Qin and Yuhao Cheng and Haosheng Zou and Jeff Chen and Sujian Li},
+  year          = {2026},
+  eprint        = {2611.36353},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2611.36353},
 }
 ```
 

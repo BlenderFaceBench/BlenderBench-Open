@@ -2,8 +2,9 @@
 
 **面向多模态编程智能体的交互式三维人头重建评测**
 
+[![Homepage](https://img.shields.io/badge/Homepage-BlenderFaceBench-green)](https://blenderfacebench.github.io/)
+[![arXiv](https://img.shields.io/badge/arXiv-2611.36353-b31b1b.svg)](https://arxiv.org/pdf/2611.36353)
 [![Dataset](https://img.shields.io/badge/🤗%20Dataset-BlenderFaceBench-yellow)](https://huggingface.co/datasets/VectorZhao/BlenderFaceBench)
-[![Paper](https://img.shields.io/badge/Paper-coming%20soon-lightgrey)](#引用)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
 [English](README.md) | **中文**
@@ -12,6 +13,7 @@
 
 ## 动态
 
+- **2026-11** 论文发布于 [arXiv](https://arxiv.org/pdf/2611.36353)，[项目主页](https://blenderfacebench.github.io/)上线。
 - **2026-11** 代码开源：任务生成、容器镜像、评分器、LLM 网关、论文中的四种智能体外壳，以及用自部署模型跑完全部实验的脚本。
 
 ## 简介
@@ -267,11 +269,14 @@ python -m blenderfacebench score my_ict_000.npz data/private/ict_000
 ## 引用
 
 ```bibtex
-@misc{blenderfacebench2026,
-  title  = {BlenderFaceBench: Benchmarking Multimodal Coding Agents on Interactive 3D Head Reconstruction},
-  author = {BlenderFaceBench Authors},
-  year   = {2026},
-  note   = {Paper coming soon}
+@misc{zhao2026blenderfacebenchevaluatingmultimodalcoding,
+  title         = {BlenderFaceBench: Evaluating Multimodal Coding Agents on Interactive Fine-Grained 3D Head Reconstruction},
+  author        = {Haochen Zhao and Yuanmeng Zhang and Dawei Zhu and Yifan Li and Zimo Meng and Zheng Li and Ruitao Liu and Bowen Qin and Yuhao Cheng and Haosheng Zou and Jeff Chen and Sujian Li},
+  year          = {2026},
+  eprint        = {2611.36353},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2611.36353},
 }
 ```
 
