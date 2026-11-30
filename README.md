@@ -11,6 +11,10 @@
 
 An agent sees one frontal render of a human head and writes a self-contained Blender Python script that rebuilds the head surface in a fixed canonical frame. During a 60-minute session it can run Blender, render its result from any angle, look at the images and fix its code. A separate offline verifier then replays the final script in a fresh Blender and scores the geometry against a private ground-truth mesh, without any alignment.
 
+![Overview of BlenderFaceBench](https://blenderfacebench.github.io/assets/images/fig1-overview.png)
+
+*Overview of BlenderFaceBench: (a) four data sources provide 130 canonicalized heads and single-view frontal references; (b) a multimodal coding agent iteratively edits a Blender script and inspects its own renders; (c) clean offline replay scores canonical geometry against private ground truth.*
+
 ## News
 
 - **2026-11** Paper released on [arXiv](https://arxiv.org/pdf/2611.36353) and [project homepage](https://blenderfacebench.github.io/) launched.
@@ -28,6 +32,15 @@ BlenderFaceBench measures how far agents get past that point:
 - **Isolation.** Every trial is a fresh container that can reach only the LLM gateway. The verifier is a separate offline container that receives nothing but `solution.py`.
 
 The main evaluation set has 100 parametric heads from ICT-FaceKit. FaceScape scans, FLAME and MPFB heads (10 each) check whether conclusions transfer to other data sources.
+
+### Editing trajectories
+
+Five complete agent editing trajectories from starting geometry to final reconstruction (each frame shows the target reference, editing step, and token usage; see the [project homepage](https://blenderfacebench.github.io/#trajectories) for full details):
+
+| (a) GPT-6 Astra (high) · `ict_068` | (b) GPT-6 Luna · `ict_073` | (c) DeepSeek-V4.1-Flash · `ict_013` | (d) GPT-6 Astra (low) · `ict_051` | (e) GLM-5.3-Flash · `mpfb_003` |
+| :---: | :---: | :---: | :---: | :---: |
+| ![GPT-6 Astra (high) on ict_068](https://blenderfacebench.github.io/assets/trajectories/a_astrahigh_ict_068.gif) | ![GPT-6 Luna on ict_073](https://blenderfacebench.github.io/assets/trajectories/b_luna_ict_073.gif) | ![DeepSeek-V4.1-Flash on ict_013](https://blenderfacebench.github.io/assets/trajectories/c_deepseek1017_ict_013.gif) | ![GPT-6 Astra (low) on ict_051](https://blenderfacebench.github.io/assets/trajectories/d_astralow_ict_051.gif) | ![GLM-5.3-Flash on mpfb_003](https://blenderfacebench.github.io/assets/trajectories/e_glm_mpfb_003.gif) |
+| *Target-directed refinement* | *Gradual geometric improvement* | *Non-monotonic editing* | *Degradation and recovery* | *Limited facial deformation* |
 
 ## Main results
 

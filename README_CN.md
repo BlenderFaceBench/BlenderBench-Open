@@ -11,6 +11,10 @@
 
 智能体只看到一张人头的正面渲染，需要写一段自包含的 Blender Python 脚本，在统一的规范坐标系里重建头部表面。一小时的会话里，它可以运行 Blender、从任意角度渲染自己的结果、查看图片并修改代码。会话结束后，独立的离线评分器在全新的 Blender 中重放最终脚本，不做任何配准，直接与私有真值网格比较几何。
 
+![BlenderFaceBench 流程概览](https://blenderfacebench.github.io/assets/images/fig1-overview.png)
+
+*BlenderFaceBench 概览：(a) 四类数据来源提供 130 个规范化人头与正面单视角参考图；(b) 多模态编程智能体迭代修改 Blender 脚本并检视自身渲染结果；(c) 独立离线重放在规范坐标系中相对私有真值评分。*
+
 ## 动态
 
 - **2026-11** 论文发布于 [arXiv](https://arxiv.org/pdf/2611.36353)，[项目主页](https://blenderfacebench.github.io/)上线。
@@ -28,6 +32,15 @@ BlenderFaceBench 衡量智能体能否越过这一步：
 - **隔离**：每个 trial 是一个新容器，只能连到 LLM 网关；评分器是另一个离线容器，只拿到 `solution.py`。
 
 主评测集是 100 个 ICT-FaceKit 参数化人头；FaceScape 扫描、FLAME 和 MPFB 各 10 个，用来检验结论换一个数据来源是否仍然成立。
+
+### 编辑轨迹示例
+
+以下展示五条完整的智能体编辑轨迹，从初始几何逐步演化至最终重建（每帧标注参考目标、编辑步数与 token 用量，完整交互视图见[项目主页](https://blenderfacebench.github.io/#trajectories)）：
+
+| (a) GPT-6 Astra (high) · `ict_068` | (b) GPT-6 Luna · `ict_073` | (c) DeepSeek-V4.1-Flash · `ict_013` | (d) GPT-6 Astra (low) · `ict_051` | (e) GLM-5.3-Flash · `mpfb_003` |
+| :---: | :---: | :---: | :---: | :---: |
+| ![GPT-6 Astra (high) on ict_068](https://blenderfacebench.github.io/assets/trajectories/a_astrahigh_ict_068.gif) | ![GPT-6 Luna on ict_073](https://blenderfacebench.github.io/assets/trajectories/b_luna_ict_073.gif) | ![DeepSeek-V4.1-Flash on ict_013](https://blenderfacebench.github.io/assets/trajectories/c_deepseek1017_ict_013.gif) | ![GPT-6 Astra (low) on ict_051](https://blenderfacebench.github.io/assets/trajectories/d_astralow_ict_051.gif) | ![GLM-5.3-Flash on mpfb_003](https://blenderfacebench.github.io/assets/trajectories/e_glm_mpfb_003.gif) |
+| *目标导向的精细调整* | *渐进式几何改进* | *非单调编辑* | *退化与恢复* | *局部面部形变有限* |
 
 ## 主要结果
 
